@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<!-- saved from url=(0012)about:srcdoc -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+            
+    
+    <title>Wildlife Sanctuaries</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="https://learning.ccbp.in/frontend-code-playground/style.css">
+
+    <script>
+        // Simple display function: show the requested section, hide others
+        function display(targetId) {
+            if (!targetId) return;
+            if (targetId.startsWith('#')) targetId = targetId.slice(1);
+
+            const sections = document.querySelectorAll('[id^="section"]');
+            sections.forEach(s => {
+                if (s.id === targetId) {
+                    s.style.display = '';
+                } else {
+                    s.style.display = 'none';
+                }
+            });
+
+            const el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Initialize: hide all sections except the home one
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('[id^="section"]');
+            sections.forEach(s => {
+                if (s.id !== 'sectionhome') s.style.display = 'none';
+            });
+        });
+    </script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+
+            <link rel="stylesheet" type="text/css" href="blob:https://learning.ccbp.in/2d5c3081-9345-420e-9f90-5b59df8dbe45">
+            <style>
+                
+.vc-switch {
+      display:none !important;
+  }
+
+  .v-console-wrapper{
+      display: flex;
+      flex-direction: column;
+      background-color: rgb(45, 47, 55);
+      position: fixed;
+      bottom: 0px;
+      left: 0px;
+      right: 0px;
+      min-height: 36px;
+      width: 100%;
+  }
+
+  .vc-cmd,vc-cmd-input{
+      width: 0px !important;
+  }
+
+  .vc-plugin-empty{
+    padding: 0px !important;
+  }
+
+  .vc-cmd {
+    display: none !important;
+  }
+
+  .console-text-stylings{
+      cursor: pointer;
+      color: rgb(255, 255, 255);
+      background: rgb(20, 21, 24);
+      padding: 11px 24px;
+      font-size: 12px;
+      font-family: Roboto;
+      box-sizing: border-box;
+      width: 104px;
+      border: none;
+      outline:none !important;
+      text-transform:uppercase
+  }
+
+  .vc-tabbar{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      background: rgb(20, 21, 24);
+  }
+
+  //NOTE: If multiple plugins (panels) are using then below styles have to modified
+
+  #__vconsole .vc-tabbar .vc-tab{
+      background: rgb(20, 21, 24) !important;
+      border:none !important;
+      color: rgb(255, 255, 255) !important;
+  }
+
+  #__vconsole .vc-tabbar .vc-tab.vc-actived{ 
+      background: rgb(20, 21, 24) !important;
+      border:none !important;
+      color: rgb(255, 255, 255) !important;
+  }
+
+  .vc-toolbar{
+      display: none !important;
+  }
+  
+  .vcToolBarContainer{
+      display: flex;
+      align-items: center;
+  }
+
+  #__vconsole .vc-panel{
+      min-height: 240px !important;
+      z-index:2147483647 !important;
+  }
+
+  #__vconsole .vc-content{
+      bottom: 0px !important;
+  }
+
+  #__vconsole.vc-toggle .vc-mask{
+      top: unset !important;
+      height: 240px;
+      background-color: transparent !important;
+  }
+
+  #__vconsole .vc-logbox.vc-actived {
+      background-color: rgb(39, 42, 54);
+  }
+
+  #__vc_tab_default {
+      text-transform:uppercase
+  }
+
+  #__vconsole .vc-content.vc-has-topbar {
+      top: 3.07692308em !important;
+      background-color: rgb(39, 42, 54);
+  }
+
+  .vc-topbar {
+      display: none !important;
+  }
+
+  .vc-logrow-icon{
+      display: none !important;
+  }
+
+  .toolBarItem{
+      cursor: pointer;
+      background: rgb(39, 42, 54);
+      border: none;
+      color: rgb(131, 151, 195);
+      font-size: 12px;
+      outline: none !important;
+      padding: 8px 12px;
+      margin-right: 5px;
+      height: 30px;
+  }
+
+                #console-root {
+                    
+  all:revert;
+
+                    position: fixed;
+                    z-index: 2147483647;
+                    bottom: 0;
+                }
+                
+.console-container-cf1 {
+   display: flex !important;
+   flex-direction: column !important;
+   background-color: #2d2f37 !important;
+   position: fixed !important;
+   bottom: 0 !important;
+   left: 0 !important;
+   right: 0 !important;
+   min-height: 25px !important;
+   width: 100% !important;
+   height: auto !important;
+   background-image: none !important;
+ }
+ 
+ .console-title-cf2 {
+   cursor: pointer;
+   color: #ffffff;
+   background: #141518;
+   padding: 11px 24px;
+   font-size: 12px;
+   font-family: inter;
+   box-sizing: border-box;
+   width: 104px !important;
+   height: auto !important;
+   position: static !important;
+   background-image: none !important;
+ }
+ 
+ .console-buttons-wrapper-cf3 {
+   background-color: #141518 !important;
+   width: 100% !important;
+   box-sizing: border-box !important;
+   padding: 5px 3px !important;
+   display: flex !important;
+   align-items: center !important;
+   justify-content: space-between !important;
+   height: auto !important;
+   background-image: none !important;
+   position: static !important;
+ }
+ 
+ .console-text-cf4 {
+   color: #ffffff;
+   font-size: 16px;
+   font-family: inter;
+   width: auto !important;
+   height: auto !important;
+   background-image: none !important;
+   position: static !important;
+ }
+
+ .clear-and-close-button-wrapper-cf5 {
+   width: auto !important;
+   height: auto !important;
+   background-image: none !important;
+   position: static !important;
+ }
+ 
+ .clear-button-cf6 {
+   cursor: pointer;
+   background-color: #272a36;
+   border: none;
+   color: #8397c3;
+   font-size: 12px;
+   outline: none;
+   padding: 8px 12px;
+   margin-right: 5px;
+   width: auto !important;
+   height: auto !important;
+   background-image: none !important;
+   position: static !important;
+ }
+ 
+ .close-button-cf7 {
+   cursor: pointer;
+   background-color: #272a36;
+   border: none;
+   color: #8397c3;
+   font-size: 12px;
+   outline: none;
+   padding: 8px 12px;
+   width: auto !important;
+   height: auto !important;
+   background-image: none !important;
+   position: static !important;
+ }
+ 
+ .logs-wrapper-cf8 {
+   background-color: #272a36 !important;
+   height: 200px !important;
+   width: 100% !important;
+   overflow-y: auto !important;
+   background-image: none !important;
+   position: static !important;
+ }
+ 
+ .logs-wrapper-cf8 > div {
+   background-size: auto;
+   background-image: none;
+   height: auto;
+   width: auto;
+   background-repeat: no-repeat;
+   position: static;
+ }
+ 
+ .logs-wrapper-cf8 div {
+   background-size: auto;
+ }
+ 
+ .logs-wrapper-cf8 div :not(.css-1it6ff0, .css-jwvrta, .css-14tdw3) {
+   background-image: none;
+   background-size: auto;
+   height: auto;
+   width: auto;
+   background-size: auto;
+   background-repeat: no-repeat;
+   position: static;
+ }
+ 
+
+                
+                    body {
+                        height: 100%;
+                        overflow: initial;
+                    }
+                    html {
+                        overflow: auto;
+                    }
+                    
+                
+            </style>
+        <style>.vc-switch {
+  display: block;
+  position: fixed;
+  right: 0.76923077em;
+  bottom: 0.76923077em;
+  color: #FFF;
+  background-color: var(--VC-BRAND);
+  line-height: 1;
+  font-size: 1.07692308em;
+  padding: 0.61538462em 1.23076923em;
+  z-index: 10000;
+  border-radius: 0.30769231em;
+  box-shadow: 0 0 0.61538462em rgba(0, 0, 0, 0.4);
+}
+</style><style>#__vconsole {
+  --VC-BG-0: #ededed;
+  --VC-BG-1: #f7f7f7;
+  --VC-BG-2: #fff;
+  --VC-BG-3: #f7f7f7;
+  --VC-BG-4: #4c4c4c;
+  --VC-BG-5: #fff;
+  --VC-BG-6: rgba(0, 0, 0, 0.1);
+  --VC-FG-0: rgba(0, 0, 0, 0.9);
+  --VC-FG-HALF: rgba(0, 0, 0, 0.9);
+  --VC-FG-1: rgba(0, 0, 0, 0.5);
+  --VC-FG-2: rgba(0, 0, 0, 0.3);
+  --VC-FG-3: rgba(0, 0, 0, 0.1);
+  --VC-RED: #fa5151;
+  --VC-ORANGE: #fa9d3b;
+  --VC-YELLOW: #ffc300;
+  --VC-GREEN: #91d300;
+  --VC-LIGHTGREEN: #95ec69;
+  --VC-BRAND: #07c160;
+  --VC-BLUE: #10aeff;
+  --VC-INDIGO: #1485ee;
+  --VC-PURPLE: #6467f0;
+  --VC-LINK: #576b95;
+  --VC-TEXTGREEN: #06ae56;
+  --VC-FG: black;
+  --VC-BG: white;
+  --VC-BG-COLOR-ACTIVE: #ececec;
+  --VC-WARN-BG: #fff3cc;
+  --VC-WARN-BORDER: #ffe799;
+  --VC-ERROR-BG: #fedcdc;
+  --VC-ERROR-BORDER: #fdb9b9;
+  --VC-DOM-TAG-NAME-COLOR: #881280;
+  --VC-DOM-ATTRIBUTE-NAME-COLOR: #994500;
+  --VC-DOM-ATTRIBUTE-VALUE-COLOR: #1a1aa6;
+  --VC-CODE-KEY-FG: #881391;
+  --VC-CODE-PRIVATE-KEY-FG: #cfa1d3;
+  --VC-CODE-FUNC-FG: #0d22aa;
+  --VC-CODE-NUMBER-FG: #1c00cf;
+  --VC-CODE-STR-FG: #c41a16;
+  --VC-CODE-NULL-FG: #808080;
+  color: var(--VC-FG-0);
+  font-size: 13px;
+  font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+  -webkit-user-select: auto;
+  /* global */
+}
+#__vconsole .vc-max-height {
+  max-height: 19.23076923em;
+}
+#__vconsole .vc-max-height-line {
+  max-height: 6.30769231em;
+}
+#__vconsole .vc-min-height {
+  min-height: 3.07692308em;
+}
+#__vconsole dd,
+#__vconsole dl,
+#__vconsole pre {
+  margin: 0;
+}
+#__vconsole pre {
+  white-space: pre-wrap;
+}
+#__vconsole i {
+  font-style: normal;
+}
+.vc-table {
+  height: 100%;
+}
+.vc-table .vc-table-row {
+  line-height: 1.5;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  -moz-box-orient: horizontal;
+  -moz-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border-bottom: 1px solid var(--VC-FG-3);
+}
+.vc-table .vc-table-row.vc-left-border {
+  border-left: 1px solid var(--VC-FG-3);
+}
+.vc-table .vc-table-row-icon {
+  margin-left: 4px;
+}
+.vc-table .vc-table-col {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  -moz-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  padding: 0.23076923em 0.30769231em;
+  border-left: 1px solid var(--VC-FG-3);
+  overflow: auto;
+}
+.vc-table .vc-table-col:first-child {
+  border: none;
+}
+.vc-table .vc-table-col-value {
+  white-space: pre-wrap;
+  word-break: break-word;
+  /*white-space: nowrap;
+    text-overflow: ellipsis;*/
+  -webkit-overflow-scrolling: touch;
+}
+.vc-table .vc-small .vc-table-col {
+  padding: 0 0.30769231em;
+  font-size: 0.92307692em;
+}
+.vc-table .vc-table-col-2 {
+  -webkit-box-flex: 2;
+  -webkit-flex: 2;
+  -moz-box-flex: 2;
+  -ms-flex: 2;
+  flex: 2;
+}
+.vc-table .vc-table-col-3 {
+  -webkit-box-flex: 3;
+  -webkit-flex: 3;
+  -moz-box-flex: 3;
+  -ms-flex: 3;
+  flex: 3;
+}
+.vc-table .vc-table-col-4 {
+  -webkit-box-flex: 4;
+  -webkit-flex: 4;
+  -moz-box-flex: 4;
+  -ms-flex: 4;
+  flex: 4;
+}
+.vc-table .vc-table-col-5 {
+  -webkit-box-flex: 5;
+  -webkit-flex: 5;
+  -moz-box-flex: 5;
+  -ms-flex: 5;
+  flex: 5;
+}
+.vc-table .vc-table-col-6 {
+  -webkit-box-flex: 6;
+  -webkit-flex: 6;
+  -moz-box-flex: 6;
+  -ms-flex: 6;
+  flex: 6;
+}
+.vc-table .vc-table-row-error {
+  border-color: var(--VC-ERROR-BORDER);
+  background-color: var(--VC-ERROR-BG);
+}
+.vc-table .vc-table-row-error .vc-table-col {
+  color: var(--VC-RED);
+  border-color: var(--VC-ERROR-BORDER);
+}
+.vc-table .vc-table-col-title {
+  font-weight: bold;
+}
+.vc-table .vc-table-action {
+  display: flex;
+  justify-content: space-evenly;
+}
+.vc-table .vc-table-action .vc-icon {
+  flex: 1;
+  text-align: center;
+  display: block;
+}
+.vc-table .vc-table-action .vc-icon:hover {
+  background: var(--VC-BG-3);
+}
+.vc-table .vc-table-action .vc-icon:active {
+  background: var(--VC-BG-1);
+}
+.vc-table .vc-table-input {
+  width: 100%;
+  border: none;
+  color: var(--VC-FG-0);
+  background-color: var(--VC-BG-6);
+  height: 3.53846154em;
+}
+.vc-table .vc-table-input:focus {
+  background-color: var(--VC-FG-2);
+}
+@media (prefers-color-scheme: dark) {
+  #__vconsole:not([data-theme="light"]) {
+    --VC-BG-0: #191919;
+    --VC-BG-1: #1f1f1f;
+    --VC-BG-2: #232323;
+    --VC-BG-3: #2f2f2f;
+    --VC-BG-4: #606060;
+    --VC-BG-5: #2c2c2c;
+    --VC-BG-6: rgba(255, 255, 255, 0.2);
+    --VC-FG-0: rgba(255, 255, 255, 0.8);
+    --VC-FG-HALF: rgba(255, 255, 255, 0.6);
+    --VC-FG-1: rgba(255, 255, 255, 0.5);
+    --VC-FG-2: rgba(255, 255, 255, 0.3);
+    --VC-FG-3: rgba(255, 255, 255, 0.05);
+    --VC-RED: #fa5151;
+    --VC-ORANGE: #c87d2f;
+    --VC-YELLOW: #cc9c00;
+    --VC-GREEN: #74a800;
+    --VC-LIGHTGREEN: #28b561;
+    --VC-BRAND: #07c160;
+    --VC-BLUE: #10aeff;
+    --VC-INDIGO: #1196ff;
+    --VC-PURPLE: #8183ff;
+    --VC-LINK: #7d90a9;
+    --VC-TEXTGREEN: #259c5c;
+    --VC-FG: white;
+    --VC-BG: black;
+    --VC-BG-COLOR-ACTIVE: #282828;
+    --VC-WARN-BG: #332700;
+    --VC-WARN-BORDER: #664e00;
+    --VC-ERROR-BG: #321010;
+    --VC-ERROR-BORDER: #642020;
+    --VC-DOM-TAG-NAME-COLOR: #5DB0D7;
+    --VC-DOM-ATTRIBUTE-NAME-COLOR: #9BBBDC;
+    --VC-DOM-ATTRIBUTE-VALUE-COLOR: #f29766;
+    --VC-CODE-KEY-FG: #e36eec;
+    --VC-CODE-PRIVATE-KEY-FG: #f4c5f7;
+    --VC-CODE-FUNC-FG: #556af2;
+    --VC-CODE-NUMBER-FG: #9980ff;
+    --VC-CODE-STR-FG: #e93f3b;
+    --VC-CODE-NULL-FG: #808080;
+  }
+}
+#__vconsole[data-theme="dark"] {
+  --VC-BG-0: #191919;
+  --VC-BG-1: #1f1f1f;
+  --VC-BG-2: #232323;
+  --VC-BG-3: #2f2f2f;
+  --VC-BG-4: #606060;
+  --VC-BG-5: #2c2c2c;
+  --VC-BG-6: rgba(255, 255, 255, 0.2);
+  --VC-FG-0: rgba(255, 255, 255, 0.8);
+  --VC-FG-HALF: rgba(255, 255, 255, 0.6);
+  --VC-FG-1: rgba(255, 255, 255, 0.5);
+  --VC-FG-2: rgba(255, 255, 255, 0.3);
+  --VC-FG-3: rgba(255, 255, 255, 0.05);
+  --VC-RED: #fa5151;
+  --VC-ORANGE: #c87d2f;
+  --VC-YELLOW: #cc9c00;
+  --VC-GREEN: #74a800;
+  --VC-LIGHTGREEN: #28b561;
+  --VC-BRAND: #07c160;
+  --VC-BLUE: #10aeff;
+  --VC-INDIGO: #1196ff;
+  --VC-PURPLE: #8183ff;
+  --VC-LINK: #7d90a9;
+  --VC-TEXTGREEN: #259c5c;
+  --VC-FG: white;
+  --VC-BG: black;
+  --VC-BG-COLOR-ACTIVE: #282828;
+  --VC-WARN-BG: #332700;
+  --VC-WARN-BORDER: #664e00;
+  --VC-ERROR-BG: #321010;
+  --VC-ERROR-BORDER: #642020;
+  --VC-DOM-TAG-NAME-COLOR: #5DB0D7;
+  --VC-DOM-ATTRIBUTE-NAME-COLOR: #9BBBDC;
+  --VC-DOM-ATTRIBUTE-VALUE-COLOR: #f29766;
+  --VC-CODE-KEY-FG: #e36eec;
+  --VC-CODE-PRIVATE-KEY-FG: #f4c5f7;
+  --VC-CODE-FUNC-FG: #556af2;
+  --VC-CODE-NUMBER-FG: #9980ff;
+  --VC-CODE-STR-FG: #e93f3b;
+  --VC-CODE-NULL-FG: #808080;
+}
+.vc-tabbar {
+  border-bottom: 1px solid var(--VC-FG-3);
+  overflow-x: auto;
+  height: 3em;
+  width: auto;
+  white-space: nowrap;
+}
+.vc-tabbar .vc-tab {
+  display: inline-block;
+  line-height: 3em;
+  padding: 0 1.15384615em;
+  border-right: 1px solid var(--VC-FG-3);
+  text-decoration: none;
+  color: var(--VC-FG-0);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.vc-tabbar .vc-tab:active {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+.vc-tabbar .vc-tab.vc-actived {
+  background-color: var(--VC-BG-1);
+}
+.vc-toolbar {
+  border-top: 1px solid var(--VC-FG-3);
+  line-height: 3em;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  -moz-box-orient: horizontal;
+  -moz-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+}
+.vc-toolbar .vc-tool {
+  display: none;
+  font-style: normal;
+  text-decoration: none;
+  color: var(--VC-FG-0);
+  width: 50%;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  -moz-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  text-align: center;
+  position: relative;
+  -webkit-touch-callout: none;
+}
+.vc-toolbar .vc-tool.vc-toggle,
+.vc-toolbar .vc-tool.vc-global-tool {
+  display: block;
+}
+.vc-toolbar .vc-tool:active {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+.vc-toolbar .vc-tool:after {
+  content: " ";
+  position: absolute;
+  top: 0.53846154em;
+  bottom: 0.53846154em;
+  right: 0;
+  border-left: 1px solid var(--VC-FG-3);
+}
+.vc-toolbar .vc-tool-last:after {
+  border: none;
+}
+.vc-topbar {
+  background-color: var(--VC-BG-1);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  -moz-box-orient: horizontal;
+  -moz-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.vc-topbar .vc-toptab {
+  display: none;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  -moz-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  line-height: 2.30769231em;
+  padding: 0 1.15384615em;
+  border-bottom: 1px solid var(--VC-FG-3);
+  text-decoration: none;
+  text-align: center;
+  color: var(--VC-FG-0);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.vc-topbar .vc-toptab.vc-toggle {
+  display: block;
+}
+.vc-topbar .vc-toptab:active {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+.vc-topbar .vc-toptab.vc-actived {
+  border-bottom: 1px solid var(--VC-INDIGO);
+}
+.vc-mask {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  z-index: 10001;
+  -webkit-transition: background 0.3s;
+  transition: background 0.3s;
+  -webkit-tap-highlight-color: transparent;
+  overflow-y: scroll;
+}
+.vc-panel {
+  display: none;
+  position: fixed;
+  min-height: 85%;
+  left: 0;
+  right: 0;
+  bottom: -100%;
+  z-index: 10002;
+  background-color: var(--VC-BG-0);
+  transition: bottom 0.3s;
+}
+.vc-toggle .vc-switch {
+  display: none;
+}
+.vc-toggle .vc-mask {
+  background: rgba(0, 0, 0, 0.6);
+  display: block;
+}
+.vc-toggle .vc-panel {
+  bottom: 0;
+}
+.vc-content {
+  background-color: var(--VC-BG-2);
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: absolute;
+  top: 3.07692308em;
+  left: 0;
+  right: 0;
+  bottom: 3.07692308em;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: constant(safe-area-inset-bottom);
+  margin-bottom: env(safe-area-inset-bottom);
+}
+.vc-content.vc-has-topbar {
+  top: 5.46153846em;
+}
+.vc-plugin-box {
+  display: none;
+  position: relative;
+  min-height: 100%;
+}
+.vc-plugin-box.vc-fixed-height {
+  height: 100%;
+}
+.vc-plugin-box.vc-actived {
+  display: block;
+}
+.vc-plugin-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+}
+.vc-plugin-content:empty:before {
+  content: "Empty";
+  color: var(--VC-FG-1);
+  position: absolute;
+  top: 45%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: 1.15384615em;
+  text-align: center;
+}
+.vc-plugin-empty {
+  color: var(--VC-FG-1);
+  font-size: 1.15384615em;
+  height: 100%;
+  width: 100%;
+  padding: 1.15384615em 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@supports (bottom: constant(safe-area-inset-bottom)) or (bottom: env(safe-area-inset-bottom)) {
+  .vc-toolbar,
+  .vc-switch {
+    bottom: constant(safe-area-inset-bottom);
+    bottom: env(safe-area-inset-bottom);
+  }
+}
+</style><style>.vc-scroller-viewport {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+.vc-scroller-contents {
+  min-height: 100%;
+  will-change: transform;
+}
+.vc-scroller-items {
+  will-change: height;
+  position: relative;
+}
+.vc-scroller-item {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.vc-scroller-scrollbar-track {
+  width: 4px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1px;
+}
+.vc-scroller-scrollbar-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 999px;
+}
+</style><style></style><style>.vc-cmd {
+  height: 3.07692308em;
+  border-top: 1px solid var(--VC-FG-3);
+  display: flex;
+  flex-direction: row;
+}
+.vc-cmd.vc-filter {
+  bottom: 0;
+}
+.vc-cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  height: 2.15384615em;
+  padding: 0.46153846em 0.61538462em;
+}
+.vc-cmd-input {
+  width: 100%;
+  border: none;
+  resize: none;
+  outline: none;
+  padding: 0;
+  font-size: 0.92307692em;
+  background-color: transparent;
+  color: var(--VC-FG-0);
+}
+.vc-cmd-input::-webkit-input-placeholder {
+  line-height: 2.15384615em;
+}
+.vc-cmd-btn {
+  width: 3.07692308em;
+  border: none;
+  background-color: var(--VC-BG-0);
+  color: var(--VC-FG-0);
+  outline: none;
+  -webkit-touch-callout: none;
+  font-size: 1em;
+}
+.vc-cmd-clear-btn {
+  flex: 1 3.07692308em;
+  text-align: center;
+  line-height: 3.07692308em;
+}
+.vc-cmd-btn:active,
+.vc-cmd-clear-btn:active {
+  background-color: var(--VC-BG-COLOR-ACTIVE);
+}
+.vc-cmd-prompted {
+  position: absolute;
+  left: 0.46153846em;
+  right: 0.46153846em;
+  background-color: var(--VC-BG-3);
+  border: 1px solid var(--VC-FG-3);
+  overflow-x: scroll;
+  display: none;
+}
+.vc-cmd-prompted li {
+  list-style: none;
+  line-height: 30px;
+  padding: 0 0.46153846em;
+  border-bottom: 1px solid var(--VC-FG-3);
+}
+.vc-cmd-prompted li:active {
+  background-color: var(--VC-BG-COLOR-ACTIVE);
+}
+.vc-cmd-prompted-hide {
+  text-align: center;
+}
+</style></head>
+        <body>
+        
+    <div id="sectionhome">
+        <nav class="navbar navbar-expand-lg navbar-dark bgc">
+            <a class="navbar-brand" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionhome&#39;)">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTk4_PdF-V-KMkizXEZpSkMv-oyr7UZ0V9DFANoj4yzRySbMDCS" class="navbar-image" alt="">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionhome&#39;)">
+                        Home
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionabout&#39;)">
+                        About Sanctuaries
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionabout&#39;)">
+                        Most Visited
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectioncontact&#39;)">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="banner-section-bg-container d-flex justify-content-center flex-column">
+            <div class="text-center">
+                <h1 class="banner-heading mb-3">Explore India's<br>Wild Treasures</h1>
+                <p class="banner-caption mb-4">
+                    Discover breathtaking wildlife sanctuaries, witness majestic creatures
+                    in their natural habitat, and create unforgettable memories.
+                </p>
+                <button class="custom-button btn btn-success" onclick="display(&#39;sectionabout&#39;)">Explore More</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sectionabout" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark bgc">
+            <a class="navbar-brand" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionhome&#39;)">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTk4_PdF-V-KMkizXEZpSkMv-oyr7UZ0V9DFANoj4yzRySbMDCS" class="navbar-image" alt="">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionhome&#39;)">
+                        Home
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionabout&#39;)">
+                        About Sanctuaries
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionabout&#39;)">
+                        Most Visited
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectioncontact&#39;)">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <div class="container-fluid bg">
+            <div class="row">
+                <!-- Removed duplicate navbar here -->
+
+                <div class="col-12 text2">
+                    <h1 class="mh">Discover Wildlife Sanctuaries</h1>
+                    <p class="mhp">
+                        Explore India's most magnificent wildlife sanctuaries, each offering
+                        <br> unique experiences and incredible biodiversity.
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/corbett-card-B2CWP6p4.jpg" alt="" height="200" width="330" class="img">
+                        <div class="m-4">
+                            <h3 class="text">Jim Corbett National Park</h3>
+                            <p>Nainital, Uttarakhand</p>
+                            <p>India's oldest national park, famous for its Bengal tigers and rich biodiversity.</p>
+                            <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                            <button class="btn btn1 mb-4" onclick="display(&#39;sectionview&#39;)">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/kaziranga-card-DbcOOA0a.jpg" alt="" height="200" width="330" class="img">
+                        <div class="m-4">
+                            <h3 class="text">Kaziranga National Park</h3>
+                            <p>Golaghat, Assam</p>
+                            <p> home to two-thirds of the world's one-horned rhinoceros.</p>
+                            <p><span>One-horned Rhinoceros</span><span> Bengal Tiger</span></p>
+                            <button class="btn btn1 mb-4 " onclick="display(&#39;sectionview1&#39;)">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" height="200" width="330" class="img">
+                        <div class="m-4">
+                            <h3 class="text">Ranthambore National Park</h3>
+                            <p>Sawai Madhopur, Rajasthan</p>
+                            <p>Historic park with majestic tigers roaming among ancient fort ruins.</p>
+                            <p><span>Bengal Tiger</span><span> Leopard</span></p>
+                            <button class="btn btn1 mb-4" onclick="display(&#39;sectionview2&#39;)">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/periyar-card-BXMSOB0k.jpg" alt="" height="200" width="330" class="img">
+                        <div class="m-4">
+                            <h3 class="text">Periyar Wildlife Sanctuary</h3>
+                            <p>Thekkady, Kerala</p>
+                            <p>Scenic sanctuary with a beautiful lake, elephants, and diverse wildlife.</p>
+                            <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                            <button class="btn btn1 mb-4" onclick="display(&#39;sectionview3&#39;)">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/bandhavgarh-card-h4FIJdwy.jpg" alt="" height="200" width="330" class="img">
+                        <div class="m-4">
+                            <h3 class="text">Bandhavgarh National Park</h3>
+                            <p>Umaria, Madhya Pradesh</p>
+                            <p>Highest density of Bengal tigers and ancient caves with inscriptions.</p>
+                            <p><span>Bengal Tiger</span><span> Leopard</span></p>
+                            <button class="btn btn1 mb-4" onclick="display(&#39;sectionview4&#39;)">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 ">
+                    <div class="card2 card1 mb-4 shadow">
+                        <img src="https://wildhaven-explorer.lovable.app/assets/gir-card-BGWiIa9q.jpg" alt="" height="200" width="330" class="img">
+                        <div class="m-4">
+                            <h3 class="text">Gir National Park</h3>
+                            <p>Sasan Gir, Gujarat</p>
+                            <p>Only natural habitat of the Asiatic Lion, a conservation success story.</p>
+                            <p><span>Asiatic Lion</span><span> Leopard</span></p>
+                            <button class="btn btn1 mb-4" onclick="display(&#39;sectionview5&#39;)">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW SECTIONS (you can edit text later) -->
+    <div id="sectionview" style="display: none;">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display(&#39;sectionabout&#39;)">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2">
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display(&#39;sectionbooknow&#39;)">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview1" style="display: none;">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display(&#39;sectionabout&#39;)">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2">
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display(&#39;sectionbooknow&#39;)">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview2" style="display: none;">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display(&#39;sectionabout&#39;)">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2">
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display(&#39;sectionbooknow&#39;)">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview3" style="display: none;">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4 " onclick="display(&#39;sectionbooknow&#39;)">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2">
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview4" style="display: none;">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display(&#39;sectionabout&#39;)">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2">
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display(&#39;sectionbooknow&#39;)">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionview5" style="display: none;">
+        <div class="container-fluid bg_view">
+            <div class="row">
+                <div class="col-12 col-md-8">
+                    <button class="btn btn4 mt-4 mb-4" onclick="display(&#39;sectionabout&#39;)">
+                        back
+                    </button>
+                    <h1> Ranthambore National Park </h1>
+                    <div class="flex d-flex flex-row">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-5 w-5 text-secondary">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0">
+                            </path>
+                            <circle cx="12" cy="10" r="3" class="icon"></circle>
+                        </svg>
+                        <p>Sawai Madhopur, Rajasthan</p>
+                    </div>
+                    <img src="https://wildhaven-explorer.lovable.app/assets/ranthambore-card-B1lW9DBO.jpg" alt="" class="mt-4 mb-4 img2">
+                </div>
+                <div class="col-md-4 d-flex flex-column justify-content-center">
+                    <div class="book">
+                        <h1 class="book-text">Quick Information</h1>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <div>
+                            <p> Area</p>
+                            <p>520 sq km</p>
+                        </div>
+                        <p>Famous Species</p>
+                        <p><span>Bengal Tiger</span><span> Asian Elephant</span></p>
+                        <button class="btn btn5" onclick="display(&#39;sectionbooknow&#39;)">book your visit</button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Overview</h1>
+                    <p>Established in 1936, Jim Corbett National Park is India's oldest national park and a haven for
+                        wildlife enthusiasts. Spread across the Himalayan foothills, it offers diverse landscapes from
+                        grasslands to dense forests. The park is renowned for its successful Project Tiger initiative
+                        and provides an excellent opportunity to spot Bengal tigers in their natural habitat.</p>
+                </div>
+                <div class="col-12 col-md-8 book1">
+                    <h1>Things to Do</h1>
+                    <p>Safari through Dhikala Zone</p>
+                    <p>Spot a Bengal Tiger</p>
+                    <p>Bird watching at Jhirna Zone</p>
+                    <p>Visit Corbett Museum</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="sectionbooknow" style="display: none;">
+        <div class="container1">
+            <div>
+                <button class="btn btn4 cb" onclick="display(&#39;sectionabout&#39;)">Back</button>
+            </div>
+
+            <!-- LEFT CARD -->
+            <div class="left-box">
+                <h2>Kaziranga National Park</h2>
+                <p class="location">Golaghat, Assam</p>
+
+                <img src="https://wildhaven-explorer.lovable.app/assets/kaziranga-card-DbcOOA0a.jpg" alt="Kaziranga" class="main-img">
+
+                <h3>What's Included:</h3>
+                <ul class="included">
+                    <li>Jeep safari to spot rhinos</li>
+                    <li>Elephant safari at dawn</li>
+                    <li>Visit tea gardens nearby</li>
+                    <li>Bird watching (500+ species)</li>
+                </ul>
+
+                <p class="best-time"><span>Best Time:</span> November to April</p>
+            </div>
+
+            <!-- RIGHT FORM -->
+            <div class="right-box">
+                <h3>Book Your Visit</h3>
+                <p>Fill in your details to complete the booking</p>
+
+                <form>
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Enter your full name" required="">
+
+                    <label>Email Address *</label>
+                    <input type="email" placeholder="your.email@example.com" required="">
+
+                    <label>Phone Number *</label>
+                    <input type="text" placeholder="+91 XXXXX XXXXX" required="">
+
+                    <label>Number of People *</label>
+                    <input type="number" value="1" min="1" required="">
+
+                    <label>Visit Date *</label>
+                    <input type="date" required="">
+
+                    <button class="btn6">Confirm Booking</button>
+
+                    <p class="terms">By booking, you agree to our terms and conditions</p>
+                </form>
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="sectioncontact" class="boby" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark bgc">
+            <a class="navbar-brand" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionhome&#39;)">
+                <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTk4_PdF-V-KMkizXEZpSkMv-oyr7UZ0V9DFANoj4yzRySbMDCS" class="navbar-image" alt="">
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionhome&#39;)">
+                        Home
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionabout&#39;)">
+                        About Sanctuaries
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectionabout&#39;)">
+                        Most Visited
+                    </a>
+                    <a class="nav-link" href="https://learning.ccbp.in/frontend-code-playground/2b6de545-cf08-4dd4-8c55-e3eec7010c91#" onclick="display(&#39;sectioncontact&#39;)">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <div class="contact-container">
+            <div class="form-section">
+                <h2>Send us a Message</h2>
+                <p>Fill out the form below and we'll respond within 24 hours</p>
+
+                <div>
+                    <div>Name *</div>
+                    <input type="text" class="input-box" placeholder="Your name">
+
+                    <div>Email *</div>
+                    <input type="email" class="input-box" placeholder="your.email@example.com">
+
+                    <div>Message *</div>
+                    <textarea class="textarea-box" placeholder="Tell us how we can help..."></textarea>
+
+                    <button class="btn contact-btn">Send Message</button>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="card">
+                    <h2>Contact Information</h2>
+                    <p><span class="sp">Email</span><br>info@wildlifesanctuaries.in</p>
+                    <p><span class="sp">Phone</span><br>+91 1800 XXX XXXX</p>
+                    <p><span class="sp">Office</span><br>New Delhi, India</p>
+                </div>
+
+                <div class="card">
+                    <h2>Working Hours</h2>
+                    <p><span class="sp">Monday - Friday:</span> 9:00 AM - 6:00 PM</p>
+                    <p><span class="sp">Saturday:</span> 10:00 AM - 4:00 PM</p>
+                    <p><span class="sp">Sunday:</span> Closed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+
+
+
+            <div id="console-root" style="display:none">
+                <div class="v-console-wrapper"> 
+                    <button class="console-text-stylings" id="v-console">
+                        CONSOLE
+                    </button>
+                </div>
+            </div>
+           <script src="https://media-content.ccbp.in/website/web-console-cdn/vconsole.min-3-15-0.js"></script>
+            <script>
+                const vConsoleOptions = {
+                    maxLogNumber:1000,
+                    theme:"dark",
+                    defaultPlugins:[]
+                }
+                const vConsole = new window.VConsole(vConsoleOptions);
+                document.getElementById('v-console')?.addEventListener('click', onClickConsole)
+
+                function onClickConsole(e){
+                    openConsole()
+                }
+
+                function onClickClearLogs(){
+                    vConsole.log.clear()
+                }
+
+                function onClickHideConsole(){
+                    vConsole.hide()
+                    const consoleWrapper = document.getElementById('console-root')
+                    if(consoleWrapper){
+                        consoleWrapper.style.display = 'block'
+                    }
+                }
+
+                function isScriptError(e){
+                    return e.message && e.message.includes("Script error.")
+                }
+
+                function openConsoleAndDoPostMessage(e, isNotUnhandledrejection = true){
+                    setTimeout(()=>{
+                        if(!isScriptError(e)){
+                            isNotUnhandledrejection && console.error('Error location: Check line number', e.lineno, 'in your code', '\nError message:', e.message);
+                            openConsole()
+                            window.parent.postMessage('ERROR_ON_VCONSOLE', '*')
+                        }
+                    }, 100)
+                }
+
+                window.addEventListener('error', function(e) {
+                    openConsoleAndDoPostMessage(e)
+                })
+
+                window.addEventListener('unhandledrejection', function(e) {
+                    openConsoleAndDoPostMessage(e, false)
+                })
+
+                function openConsole() {
+                    vConsole.show();
+                    const logElement = document.getElementById('__vc_tab_default')
+                    if(logElement){
+                        logElement.innerHTML = "CONSOLE"
+                    }
+
+                    const consoleWrapper = document.getElementById('console-root')
+                    if(consoleWrapper){
+                        consoleWrapper.style.display = 'none'
+                    }
+
+                    const tabBarElement = document.getElementsByClassName('vc-tabbar')
+                    const tabBarContainerElement = document.getElementById('tab-bar-container')
+                    
+                    if(tabBarElement.length && !tabBarContainerElement){
+                        const toolBarContainer = document.createElement('div')
+                        toolBarContainer.classList.add("vcToolBarContainer")
+                        toolBarContainer.id="tab-bar-container"
+                        toolBarContainer.innerHTML = "<button id='clear-logs' class='toolBarItem' onclick='onClickClearLogs()'>Clear</button><button id='hide-console' class='toolBarItem' onclick='onClickHideConsole()'>x</button>"
+                        tabBarElement[0].appendChild(toolBarContainer)
+                    }                
+                }
+            </script>
+            <script src="https://cloud9ide.github.io/emmet-core/emmet.js"></script>
+            <script>           
+                window.addEventListener('click', onElementClick)
+                function onElementClick(e) {
+                    const targetedAttributes = e.target.attributes
+                    const anchorElement = e.target.closest('a'); // Get the closest anchor element clicked
+                    
+                    if ((targetedAttributes && e.target.tagName === 'A') || anchorElement) {
+                        const list = document.getElementsByTagName('a')
+                        Array.from(list).forEach(element => {
+                            if(element.target === '') {
+                                element.setAttribute('target', '_self')
+                            }
+                        })
+                        let hrefAttribute = anchorElement ? anchorElement.getAttribute('href') : e.target.getAttribute('href')
+                        if(hrefAttribute  && hrefAttribute.startsWith('#')) {
+                            e.preventDefault();
+                            const element = document.getElementById(hrefAttribute.substr(1))
+                            if(element) {
+                                element.scrollIntoView()
+                            }
+                            return false;
+                        }
+                        const targetElement = targetedAttributes.target
+                        if (
+                            targetElement &&
+                            targetElement.value !== '_blank' &&
+                            hrefAttribute
+                        ) {
+                            e.preventDefault()
+                             if (hrefAttribute && !hrefAttribute.startsWith('http://') && !hrefAttribute.startsWith('https://')) {
+                                hrefAttribute = '/iframe/invalid-url'
+                            }
+                            window.location.replace(hrefAttribute)
+                        }                        
+                    }                   
+                }
+            </script>
+            
+            
+        
+    </body><div id="__vconsole" style="" data-theme="dark"><div class="vc-switch" style="right: 0px; bottom: 20px; display: block;">vConsole</div> <div class="vc-mask" style="display: none;"></div> <div class="vc-panel" style="display: none;"><div class="vc-tabbar"><a class="vc-tab vc-actived" id="__vc_tab_default">Log</a></div> <div class="vc-topbar"><i class="vc-toptab vc-topbar-default vc-actived vc-toggle">All</i><i class="vc-toptab vc-topbar-default vc-toggle">Log</i><i class="vc-toptab vc-topbar-default vc-toggle">Info</i><i class="vc-toptab vc-topbar-default vc-toggle">Warn</i><i class="vc-toptab vc-topbar-default vc-toggle">Error</i></div> <div class="vc-content vc-has-topbar"><div id="__vc_plug_default" class="vc-plugin-box vc-fixed-height vc-actived"><div class="vc-plugin-content vc-logs-has-cmd"><div class="vc-scroller-viewport"><div class="vc-scroller-contents" style="transform: translateY(0px) translateZ(0px);"> <div class="vc-scroller-items" style="height: 0px;"><div slot="empty" class="vc-plugin-empty">Empty</div></div> <div class="vc-scroller-footer"><form class="vc-cmd"><ul class="vc-cmd-prompted" style=""> <li>No Prompted</li></ul> <div class="vc-cmd-input-wrap"><textarea class="vc-cmd-input" placeholder="command..."></textarea> </div> <button class="vc-cmd-btn" type="submit">OK</button></form> <form class="vc-cmd vc-filter"><ul class="vc-cmd-prompted"></ul> <div class="vc-cmd-input-wrap"><textarea class="vc-cmd-input" placeholder="filter..."></textarea> </div> <button class="vc-cmd-btn" type="submit">Filter</button></form></div></div> <div class="vc-scroller-scrollbar-track" style="display: none;"><div class="vc-scroller-scrollbar-thumb" style="height: 100%; top: 0%;"></div></div></div></div></div></div> <div class="vc-toolbar"><i class="vc-tool vc-tool-default vc-toggle">Clear</i><i class="vc-tool vc-tool-default vc-toggle">Top</i><i class="vc-tool vc-tool-default vc-toggle">Bottom</i> <i class="vc-tool vc-global-tool vc-tool-last vc-hide">Hide</i></div></div></div></html>
